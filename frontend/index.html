@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏥 MediCare AI - Smart Rural Healthcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="nav-logo">
+            <span class="logo-icon">🏥</span>
+            <span class="logo-text">MediCare<span class="ai-tag">AI</span></span>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn active" onclick="showSection('home')">🏠 Home</button>
+            <button class="nav-btn" onclick="showSection('chat')">💬 Chat</button>
+            <button class="nav-btn" onclick="showSection('photo')">📸 Photo</button>
+            <button class="nav-btn" onclick="showSection('map')">📍 Map</button>
+            <button class="nav-btn" onclick="showSection('history')">📊 History</button>
+            <button class="nav-btn" onclick="showSection('dashboard')">👨‍⚕️ ASHA</button>
+        </div>
+        <div class="nav-actions">
+            <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+            <button class="icon-btn sos-btn" onclick="callEmergency()" title="Emergency">🆘</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        
+        <!-- HOME SECTION -->
+        <section id="home-section" class="section-active">
+            <!-- Hero -->
+            <div class="hero glass">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    AI-Powered Healthcare for 800M+ Rural Indians
+                </div>
+                <h1 class="hero-title">
+                    Your <span class="gradient-text">Pocket Doctor</span><br>
+                    Powered by AI
+                </h1>
+                <p class="hero-subtitle">
+                    Voice • Photo • Chat • Maps • All in your language
+                </p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-num" id="liveCount">12,847</span>
+                        <span class="hero-stat-label">Lives Helped</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num">10+</span>
+                        <span class="hero-stat-label">Languages</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num">24/7</span>
+                        <span class="hero-stat-label">Available</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num">100%</span>
+                        <span class="hero-stat-label">Free</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main App Card -->
+            <div class="app-card glass">
+                <div class="card-header">
+                    <h2>🩺 Quick Health Check</h2>
+                    <p>Get instant AI medical guidance</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="language">
+                        <span class="icon-circle">🌐</span>
+                        Choose Your Language
+                    </label>
+                    <div class="select-wrapper">
+                        <select id="language">
+                            <option value="en-IN">🇮🇳 English</option>
+                            <option value="hi-IN">🇮🇳 हिन्दी (Hindi)</option>
+                            <option value="ta-IN">🇮🇳 தமிழ் (Tamil)</option>
+                            <option value="te-IN">🇮🇳 తెలుగు (Telugu)</option>
+                            <option value="bn-IN">🇮🇳 বাংলা (Bengali)</option>
+                            <option value="mr-IN">🇮🇳 मराठी (Marathi)</option>
+                            <option value="gu-IN">🇮🇳 ગુજરાતી (Gujarati)</option>
+                            <option value="kn-IN">🇮🇳 ಕನ್ನಡ (Kannada)</option>
+                            <option value="ml-IN">🇮🇳 മലയാളം (Malayalam)</option>
+                            <option value="pa-IN">🇮🇳 ਪੰਜਾਬੀ (Punjabi)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="voice-section">
+                    <button id="voiceBtn" class="voice-button" onclick="startListening()">
+                        <div class="voice-icon">🎤</div>
+                        <div class="voice-text">
+                            <span class="voice-main">Tap to Speak</span>
+                            <span class="voice-sub">Describe your symptoms naturally</span>
+                        </div>
+                        <div class="voice-wave" id="voiceWave">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </button>
+                    <p id="listeningStatus" class="status-text"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="symptomText">
+                        <span class="icon-circle">📝</span>
+                        Symptoms
+                    </label>
+                    <textarea id="symptomText" rows="4" placeholder="Example: Fever and headache for 3 days..."></textarea>
+                </div>
+
+                <div class="info-grid">
+                    <div class="form-group">
+                        <label for="age"><span class="icon-circle">👤</span>Age</label>
+                        <input type="number" id="age" placeholder="Years" min="1" max="120">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender"><span class="icon-circle">⚧</span>Gender</label>
+                        <div class="select-wrapper">
+                            <select id="gender">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="checkBtn" class="primary-button" onclick="checkSymptoms()">
+                    <span class="button-text">
+                        <span>🔍 Analyze My Symptoms</span>
+                        <span class="button-arrow">→</span>
+                    </span>
+                </button>
+
+                <div id="loading" class="loading-state" style="display:none;">
+                    <div class="ai-loader">
+                        <div class="loader-ring"></div>
+                        <div class="loader-ring"></div>
+                        <div class="loader-ring"></div>
+                        <div class="loader-center">🤖</div>
+                    </div>
+                    <p class="loading-text">AI Doctor analyzing...</p>
+                    <div class="loading-steps">
+                        <span class="step active">📡 Processing</span>
+                        <span class="step">🧠 Analyzing</span>
+                        <span class="step">💡 Generating</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div id="results" class="results-card glass" style="display:none;">
+                <div class="results-header">
+                    <h2>📋 Health Report</h2>
+                    <div id="severityBadge" class="severity-badge"></div>
+                </div>
+
+                <button class="speak-button" onclick="speakDiagnosis()">
+                    🔊 Listen to Diagnosis
+                </button>
+
+                <div class="result-block">
+                    <div class="result-icon">🩺</div>
+                    <div class="result-content">
+                        <h3>Medical Assessment</h3>
+                        <p id="diagnosis"></p>
+                    </div>
+                </div>
+
+                <div class="result-block">
+                    <div class="result-icon">💊</div>
+                    <div class="result-content">
+                        <h3>Recommended Remedies</h3>
+                        <p id="remedies"></p>
+                    </div>
+                </div>
+
+                <div class="result-block">
+                    <div class="result-icon">🏥</div>
+                    <div class="result-content">
+                        <h3>Where to Get Help</h3>
+                        <p id="clinicRoute"></p>
+                    </div>
+                </div>
+
+                <div class="result-block" id="warningBlock" style="display:none;">
+                    <div class="result-icon">⚠️</div>
+                    <div class="result-content">
+                        <h3>Warning Signs</h3>
+                        <p id="warningSigns"></p>
+                    </div>
+                </div>
+
+                <div class="result-block" id="preventionBlock" style="display:none;">
+                    <div class="result-icon">🛡️</div>
+                    <div class="result-content">
+                        <h3>Prevention Tips</h3>
+                        <p id="preventionTips"></p>
+                    </div>
+                </div>
+
+                <div id="conditionsBlock" style="display:none;">
+                    <h3 style="margin: 20px 0 10px;">Possible Conditions:</h3>
+                    <div id="conditionsList" class="conditions-list"></div>
+                </div>
+
+                <button id="emergencyBtn" class="emergency-button" style="display:none;" onclick="sendEmergencyAlert()">
+                    <span class="alert-icon">🚨</span>
+                    <span>SEND EMERGENCY ALERT TO ASHA WORKER</span>
+                </button>
+
+                <div class="action-row">
+                    <button class="secondary-button" onclick="resetForm()">🔄 New Check</button>
+                    <button class="secondary-button" onclick="showQRCode()">📱 Share via QR</button>
+                    <button class="secondary-button" onclick="findNearbyHospitals()">📍 Find Hospital</button>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="features-grid">
+                <div class="feature-card glass" onclick="showSection('chat')">
+                    <div class="feature-icon">💬</div>
+                    <h3>AI Chat Doctor</h3>
+                    <p>Have a conversation with our AI doctor for detailed consultation.</p>
+                </div>
+                <div class="feature-card glass" onclick="showSection('photo')">
+                    <div class="feature-icon">📸</div>
+                    <h3>Photo Diagnosis</h3>
+                    <p>Upload photos of skin conditions, wounds, or rashes for AI analysis.</p>
+                </div>
+                <div class="feature-card glass" onclick="showSection('map')">
+                    <div class="feature-icon">📍</div>
+                    <h3>Find Hospitals</h3>
+                    <p>Locate nearest PHC, CHC, and District Hospitals on map.</p>
+                </div>
+                <div class="feature-card glass" onclick="showSection('history')">
+                    <div class="feature-icon">📊</div>
+                    <h3>Health History</h3>
+                    <p>Track your past consultations and monitor health trends.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAT SECTION -->
+        <section id="chat-section" class="section-hidden">
+            <div class="chat-card glass">
+                <div class="card-header">
+                    <h2>💬 Chat with Dr. AI</h2>
+                    <p>Have a detailed conversation about your health</p>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-message bot">
+                        <div class="msg-avatar">🤖</div>
+                        <div class="msg-content">
+                            <p>Namaste! I'm Dr. MediCare AI. Please tell me what's bothering you today. You can describe your symptoms in any language. 🙏</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <button id="chatVoiceBtn" class="chat-voice-btn" onclick="chatVoiceInput()">🎤</button>
+                    <input type="text" id="chatInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+                    <button class="chat-send-btn" onclick="sendChatMessage()">➤</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHOTO SECTION -->
+        <section id="photo-section" class="section-hidden">
+            <div class="photo-card glass">
+                <div class="card-header">
+                    <h2>📸 Photo Diagnosis</h2>
+                    <p>Upload a photo for AI medical analysis</p>
+                </div>
+                
+                <div class="upload-area" id="uploadArea" onclick="document.getElementById('photoInput').click()">
+                    <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
+                    <div class="upload-icon">📷</div>
+                    <h3>Click to Upload Photo</h3>
+                    <p>Skin conditions, wounds, rashes, etc.</p>
+                    <p class="upload-hint">Or drag and drop here</p>
+                </div>
+
+                <div id="photoPreview" style="display:none;">
+                    <img id="previewImg" src="" alt="Preview">
+                    <textarea id="photoDescription" rows="3" placeholder="Optional: Add description (when did it start, any pain, etc.)"></textarea>
+                    <button class="primary-button" onclick="analyzePhoto()">
+                        🔍 Analyze with AI
+                    </button>
+                </div>
+
+                <div id="photoLoading" style="display:none;" class="loading-state">
+                    <div class="ai-loader">
+                        <div class="loader-ring"></div>
+                        <div class="loader-ring"></div>
+                        <div class="loader-ring"></div>
+                        <div class="loader-center">📸</div>
+                    </div>
+                    <p class="loading-text">AI analyzing image...</p>
+                </div>
+
+                <div id="photoResults" style="display:none;" class="photo-results">
+                    <div id="photoSeverity" class="severity-badge"></div>
+                    <h3>🔬 Condition Identified:</h3>
+                    <p id="photoCondition"></p>
+                    <h3>📝 Description:</h3>
+                    <p id="photoDesc"></p>
+                    <h3>💡 Recommendations:</h3>
+                    <p id="photoRecommendations"></p>
+                    <h3>⏰ When to See Doctor:</h3>
+                    <p id="photoUrgency"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAP SECTION -->
+        <section id="map-section" class="section-hidden">
+            <div class="map-card glass">
+                <div class="card-header">
+                    <h2>📍 Nearby Healthcare</h2>
+                    <p>Find hospitals near your location</p>
+                </div>
+
+                <button class="primary-button" onclick="findNearbyHospitals()">
+                    📍 Find Hospitals Near Me
+                </button>
+
+                <div id="hospitalsList" class="hospitals-list"></div>
+            </div>
+        </section>
+
+        <!-- HISTORY SECTION -->
+        <section id="history-section" class="section-hidden">
+            <div class="history-card glass">
+                <div class="card-header">
+                    <h2>📊 Your Health History</h2>
+                    <p>Track your past consultations</p>
+                </div>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard-section" class="section-hidden">
+            <div class="dashboard-card glass">
+                <div class="card-header">
+                    <h2>👨‍⚕️ ASHA Worker Dashboard</h2>
+                    <p>Monitor patients and alerts in your area</p>
+                </div>
+                
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🚨</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalAlerts">0</span>
+                            <span class="stat-name">Total Alerts</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalPatients">0</span>
+                            <span class="stat-name">Total Patients</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="activeAlerts">0</span>
+                            <span class="stat-name">Active Alerts</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="resolvedAlerts">0</span>
+                            <span class="stat-name">Resolved</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 30px 0 15px;">🚨 Recent Alerts</h3>
+                <div id="alertsList" class="alerts-list"></div>
+
+                <h3 style="margin: 30px 0 15px;">📋 Recent Patient Records</h3>
+                <div id="patientsList" class="patients-list"></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer glass">
+            <p>💖 Built with love for Rural India | Hackathon 2025</p>
+            <p class="footer-sub">Empowering 800+ million rural Indians with AI healthcare</p>
+        </footer>
+    </div>
+
+    <!-- QR Modal -->
+    <div id="qrModal" class="modal" style="display:none;">
+        <div class="modal-content glass">
+            <h3>📱 Share Health Report</h3>
+            <div id="qrCode"></div>
+            <button class="secondary-button" onclick="closeQRModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- SOS Modal -->
+    <div id="sosModal" class="modal" style="display:none;">
+        <div class="modal-content glass">
+            <h3>🆘 Emergency Help</h3>
+            <p>Choose emergency action:</p>
+            <a href="tel:108" class="emergency-button" style="text-decoration:none;display:flex;">
+                🚑 Call 108 (Ambulance)
+            </a>
+            <a href="tel:102" class="emergency-button" style="text-decoration:none;display:flex;background:linear-gradient(135deg,#f59e0b,#ef4444);">
+                🏥 Call 102 (Health Helpline)
+            </a>
+            <button class="secondary-button" onclick="closeSOSModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Offline Indicator -->
+    <div id="offlineIndicator" class="offline-indicator glass" style="display:none;">
+        <span class="offline-dot"></span> Offline Mode
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
