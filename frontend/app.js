@@ -2,7 +2,7 @@
 // 🏥 MEDICARE AI - ULTIMATE JAVASCRIPT
 // ============================================
 
-const BACKEND_URL = "http://localhost:5000";
+const BACKEND_URL = "https://medicare-ai-backend-v1fb.onrender.com/";
 let currentLanguage = "en-IN";
 let chatSessionId = "session_" + Date.now();
 let userLocation = null;
